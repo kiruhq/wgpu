@@ -1285,9 +1285,14 @@ impl PhysicalDeviceProperties {
             extensions.push(khr::external_memory_fd::NAME);
         }
 
-        // Optional `VK_EXT_external_memory_dma`
+        // Optional `VK_EXT_external_memory_dma_buf`
         if self.supports_extension(ext::external_memory_dma_buf::NAME) {
             extensions.push(ext::external_memory_dma_buf::NAME);
+        }
+
+        // Optional `VK_EXT_image_drm_format_modifier`
+        if self.supports_extension(ext::image_drm_format_modifier::NAME) {
+            extensions.push(ext::image_drm_format_modifier::NAME);
         }
 
         // Optional `VK_EXT_memory_budget`
